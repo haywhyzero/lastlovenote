@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last Love Note – Documentation</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #fff5f8;
+      --accent: #d6336c;
+      --accent-soft: #f8c6d8;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --border: #f1d6df;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Playfair Display", "Inter", "Segoe UI", system-ui, serif;
+      background: linear-gradient(180deg, #ffffff, #fff0f5);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent-soft);
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 1.2rem auto 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    nav.toc h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    nav.toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      columns: 2;
+    }
+
+    nav.toc a {
+      color: var(--muted);
+      text-decoration: none;
+      display: block;
+      margin: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+
+    nav.toc a:hover { color: var(--accent); }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: var(--accent-soft);
+    }
+
+    section h3 {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    p { margin: 0.8rem 0; }
+
+    ul, ol { padding-left: 1.4rem; }
+
+    li { margin: 0.6rem 0; color: var(--muted); }
+
+    code {
+      background: #0c0c11;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+    }
+
+    pre {
+      background: #0c0c11;
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(232,106,146,0.15);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-left: 0.4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav.toc ul { columns: 1; }
+      header h1 { font-size: 2.1rem; }
+      section { padding: 2rem 1.5rem; }
+    }
+
+    /* Print-friendly */
+    @media print {
+      body { background: #fff; color: #000; }
+      header, footer { border: none; }
+      section, nav.toc { background: #fff; border: 1px solid #ddd; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Last Love Note</h1>
+  <p>
+    A Valentine‑inspired romantic letter and poetry experience designed to create the final, most meaningful love note,
+    emotional expression, and immersive romantic experiences.
+  </p>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <h2>Table of Contents</h2>
+    <ul>
+      <li><a href="#overview">1. Project Overview</a></li>
+      <li><a href="#features">2. Core Features</a></li>
+      <li><a href="#tones">3. Tone System</a></li>
+      <li><a href="#database">4. Database Structure</a></li>
+      <li><a href="#placeholders">5. Dynamic Placeholders</a></li>
+      <li><a href="#flow">6. Typical User Flow</a></li>
+      <li><a href="#architecture">7. Technical Architecture (PHP)</a></li>
+      <li><a href="#design">8. Design Philosophy</a></li>
+      <li><a href="#future">9. Future Enhancements</a></li>
+    </ul>
+  </nav>
+
+  <section id="overview">
+    <h2>1. Project Overview</h2>
+    <p>
+      The <strong>Romantic Poem Generator</strong> is a web-based application that allows users to generate deeply
+      personalized romantic poems and letters by combining structured poetic templates with user-provided inputs.
+    </p>
+    <p>
+      The project is designed to feel intimate, poetic, and timeless — blending literature, technology, and
+      emotional design into a single experience.
+    </p>
+    <p>
+      Each poem is stored as a long-form template (≈250–300 words) and dynamically rendered using placeholders such as
+      <code>{receiver}</code>, <code>{sender}</code>, and <code>{custom_line}</code>.
+    </p>
+  </section>
+
+  <section id="features">
+    <h2>2. Core Features</h2>
+    <ul>
+      <li>Multiple romantic tones ranging from playful to deeply intense</li>
+      <li>Long-form, high-quality poetic templates</li>
+      <li>Dynamic text replacement for personalization</li>
+      <li>Optimized structure for text-to-speech (TTS)</li>
+      <li>Database-driven poem selection</li>
+      <li>Designed for Valentine and romantic storytelling experiences</li>
+    </ul>
+  </section>
+
+  <section id="tones">
+    <h2>3. Tone System</h2>
+    <p>
+      Poems are categorized using a numeric tone system. Each tone represents a distinct emotional style while
+      maintaining poetic depth.
+    </p>
+
+    <ul>
+      <li><strong>Tone 1</strong> <span class="badge">Playful</span> – Light, teasing, warm romance</li>
+      <li><strong>Tone 2</strong> <span class="badge">Gentle</span> – Soft, calm, reassuring affection</li>
+      <li><strong>Tone 3</strong> <span class="badge">Heartfelt</span> – Emotional, sincere, grounded love</li>
+      <li><strong>Tone 4</strong> <span class="badge">Poetic</span> – Deep, metaphor-rich, passionate expression</li>
+      <li><strong>Tone 5</strong> <span class="badge">Intense</span> – Bold, consuming, unwavering devotion</li>
+    </ul>
+  </section>
+
+  <section id="database">
+    <h2>4. Database Structure</h2>
+    <p>
+      Poems are stored in a relational database using a simple but extensible schema.
+    </p>
+
+    <pre>
+INSERT INTO poems (tone_id, template)
+VALUES (tone_id, poem_template);
+    </pre>
+
+    <p>
+      The <code>template</code> column contains the full poem text with placeholders that are replaced at runtime.
+    </p>
+  </section>
+
+  <section id="placeholders">
+    <h2>5. Dynamic Placeholders</h2>
+    <ul>
+      <li><code>{receiver}</code> – Name of the person receiving the poem</li>
+      <li><code>{sender}</code> – Name of the sender</li>
+      <li><code>{custom_line}</code> – Optional user-provided personal sentence</li>
+    </ul>
+
+    <p>
+      These placeholders allow every generated poem to feel unique while preserving literary quality.
+    </p>
+  </section>
+
+  <section id="flow">
+    <h2>6. Typical User Flow</h2>
+    <ol>
+      <li>User visits the Valentine-themed website</li>
+      <li>Inputs their name and the receiver’s name</li>
+      <li>Selects a romantic tone</li>
+      <li>Optionally adds a custom personal line</li>
+      <li>Request is sent to the PHP backend</li>
+      <li>Poem is rendered, displayed, and optionally read aloud</li>
+    </ol>
+  </section>
+
+  <section id="architecture">
+    <h2>7. Technical Architecture (PHP)</h2>
+    <p>
+      The backend architecture is intentionally simple, reliable, and scalable, built around a classic PHP request–response flow.
+    </p>
+
+    <h3>Request Handling</h3>
+    <p>
+      User input from the frontend form is submitted via <code>POST</code> to a PHP controller file. Basic validation and sanitization
+      are applied before any processing occurs.
+    </p>
+
+    <h3>Poem Selection Logic</h3>
+    <p>
+      Based on the selected tone, the system queries the database for a matching poem template. Selection can be randomized or
+      weighted to avoid repetition.
+    </p>
+
+    <h3>Template Rendering</h3>
+    <p>
+      The retrieved poem template is processed using simple string replacement:
+      <code>{receiver}</code>, <code>{sender}</code>, and <code>{custom_line}</code> are replaced with user values.
+    </p>
+
+    <h3>Output & Delivery</h3>
+    <p>
+      The final rendered poem is returned to the frontend as HTML-safe text. Optionally, the same content can be passed to a
+      text-to-speech engine or saved for later retrieval.
+    </p>
+
+    <p>
+      This architecture avoids unnecessary frameworks, keeping the emotional experience fast, intimate, and dependable.
+    </p>
+  </section>
+
+  <section id="design">
+    <h2>8. Design Philosophy</h2>
+    <p>
+      This project prioritizes emotional authenticity over automation. Instead of short or generic text, each
+      poem is crafted to feel intentional, literary, and sincere.
+    </p>
+    <p>
+      The interface and content are designed to slow the user down — encouraging reflection, feeling, and
+      meaningful interaction.
+    </p>
+  </section>
+
+  <section id="future">
+    <h2>9. Future Enhancements</h2>
+    <ul>
+      <li>Voice narration with emotional pacing</li>
+      <li>Background music selection</li>
+      <li>Handwritten-style typography</li>
+      <li>Animated letter-opening effects</li>
+      <li>User accounts and saved poems</li>
+      <li>Shareable Valentine links</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>The Last Love Note &mdash; a timeless romantic experience, written once, remembered forever.</p>
+</footer>
+
+</body>
+</html>

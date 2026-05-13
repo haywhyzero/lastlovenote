@@ -1,0 +1,125 @@
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .burnt-paper {
+            /* Performance: Use radial gradient for "vignette" instead of expensive inset box-shadow */
+            background: radial-gradient(circle at center, transparent 50%, rgba(120, 53, 15, 0.15) 100%),
+                        linear-gradient(to bottom, #fef3c7, #fde68a);
+            box-shadow: 
+                0 0 0 8px #92400e,
+                0 0 0 10px #78350f;
+            position: relative;
+        }
+        .burnt-edge {
+            filter: url(#burnt-filter);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    /* Cookie popup animations */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    .cookie-popup {
+        animation: slideInUp 0.5s ease-out;
+    }
+
+    .cookie-popup.hide {
+        animation: fadeOut 0.3s ease-out forwards;
+    }
+
+    /* Floating heart decoration */
+    @keyframes floatHeart {
+        0%, 100% {
+            transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(5deg);
+        }
+    }
+
+    .cookie-heart {
+        animation: floatHeart 2s ease-in-out infinite;
+    }
+    /* Coffee cup animations */
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .coffee-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .coffee-pulse {
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+
+     .heart-coffee {
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+
+      @keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .coffee-modal {
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+
+
